@@ -1,0 +1,55 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"version": "v2.0.1",
+	"id": "ai.predictivebuffer",
+	"name": "Predictive Input Buffer",
+	"developer": "lilWC",
+	"description": "Predictive input buffer for every vehicle: holds a press/release up to 16 frames and applies it at the first moment a simulation says it is safe.",
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Enabled",
+			"description": "Turns the predictive buffer on or off.",
+			"default": true
+		},
+		"window": {
+			"type": "int",
+			"name": "Buffer window (frames)",
+			"description": "How many frames (at 60 FPS) an input can be held back while waiting for a safe moment. 1 to 16.",
+			"default": 2,
+			"min": 1,
+			"max": 16,
+			"control": {
+				"input": true,
+				"slider": true
+			}
+		},
+		"lookahead": {
+			"type": "int",
+			"name": "Prediction lookahead (frames)",
+			"description": "How far ahead (in frames at 60 FPS) each simulation looks for a crash. Higher = smarter but heavier.",
+			"default": 10,
+			"min": 2,
+			"max": 40,
+			"control": {
+				"input": true,
+				"slider": true
+			}
+		},
+		"buffer-press": {
+			"type": "bool",
+			"name": "Buffer presses",
+			"description": "Hold back button presses (jump/fly/orbs) when pressing now would crash.",
+			"default": true
+		},
+		"buffer-release": {
+			"type": "bool",
+			"name": "Buffer releases",
+			"description": "Hold back button releases (wave, ship, ufo...) when releasing now would crash.",
+			"default": true
+		}
+	}
+}
